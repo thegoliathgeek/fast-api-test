@@ -1,0 +1,18 @@
+service: my-fastapi-service
+
+provider:
+  name: aws
+  region: us-east-1
+  ecr:
+    images:
+      fastapi-app:
+        path: ./
+        platform: linux/amd64
+        provenance: false
+
+functions:
+  api:
+    image:
+      name: fastapi-app
+    events:
+      - httpApi: '*' # Catch-all route for FastAPI
